@@ -7,7 +7,19 @@ export default $config({
       removal: input?.stage === "production" ? "retain" : "remove",
       protect: ["production"].includes(input?.stage),
       home: "cloudflare",
+      providers: {},
     };
   },
-  async run() {},
+  async run() {
+    sst.Linkable.wrap(cloudflare.DnsRecord, (record) => ({
+      properties: {
+        url: $interpolate`https://${record.name}`,
+      },
+    }));
+    const { api } = await import("./infra/api.js");
+
+    return {
+      "Api       ->": api.url,
+    };
+  },
 });

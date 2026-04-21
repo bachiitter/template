@@ -25,6 +25,7 @@
     "@cloudflare/workers-types": "catalog:"
   },
   "dependencies": {
+    "@total-typescript/tsconfig": "^1.0.4",
     "sst": "4.10.0"
   }
 }
