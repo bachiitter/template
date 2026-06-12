@@ -5,11 +5,35 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "typecheck": "tsgo --noEmit"
+    "db:studio": "sst shell -- drizzle-kit studio",
+    "db:generate": "sst shell -- drizzle-kit generate",
+    "db:migrate": "sst shell -- drizzle-kit migrate",
+    "typecheck": "tsc --noEmit"
   },
-  "dependencies": {},
+  "exports": {
+    "./*": {
+      "import": "./src/*.ts",
+      "types": "./src/*.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@kagii/openauth": "^0.7.0",
+    "@simplewebauthn/server": "^13.3.0",
+    "@std/assert": "npm:@jsr/std__assert@^1.0.19",
+    "@std/encoding": "npm:@jsr/std__encoding@^1.0.10",
+    "@std/ulid": "npm:@jsr/std__ulid@^1.0.0",
+    "@trpc/server": "^11.17.0",
+    "drizzle-orm": "^1.0.0-rc.2",
+    "hono": "^4.12.18",
+    "jose": "^6.2.3",
+    "superjson": "^2.2.6",
+    "zod": "catalog:"
+  },
   "devDependencies": {
     "@cloudflare/workers-types": "catalog:",
+    "@types/node": "^25.8.0",
+    "drizzle-kit": "^1.0.0-rc.2",
     "typescript": "catalog:"
   }
 }

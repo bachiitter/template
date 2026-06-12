@@ -5,11 +5,13 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "typecheck": "tsgo --noEmit"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@kagii/openauth": "^0.7.0",
     "@template/core": "workspace:*",
-    "hono": "^4.12.14"
+    "hono": "^4.12.18",
+    "zod": "^4.3.6"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "catalog:",

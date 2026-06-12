@@ -7,7 +7,10 @@ export default $config({
       removal: input?.stage === "production" ? "retain" : "remove",
       protect: ["production"].includes(input?.stage),
       home: "cloudflare",
-      providers: {},
+      watch: ["packages/core/src/api", "packages/functions", "infra"],
+      providers: {
+        tls: "5.3.0",
+      },
     };
   },
   async run() {
@@ -17,9 +20,14 @@ export default $config({
       },
     }));
     const { api } = await import("./infra/api.js");
+    const { auth } = await import("./infra/auth.js");
+
+    await import("./infra/app.js");
+    await import("./infra/scripts.js");
 
     return {
       "Api       ->": api.url,
+      "Auth      ->": auth.url,
     };
   },
 });

@@ -1,0 +1,168 @@
+---
+import '../styles/global.css';
+
+const pipelineSteps = [
+  {
+    label: 'App',
+    title: 'React shell',
+    detail: 'TanStack Router, protected routes, workspace navigation, and a typed tRPC client.',
+  },
+  {
+    label: 'Auth',
+    title: 'Identity worker',
+    detail: 'Google and email code authentication live outside the application API.',
+  },
+  {
+    label: 'API',
+    title: 'Typed backend',
+    detail: 'Hono and tRPC expose validated procedures with shared context.',
+  },
+  {
+    label: 'Data',
+    title: 'Cloudflare storage',
+    detail: 'D1, KV, and R2 are provisioned and linked through SST.',
+  },
+] as const;
+
+const featureRows = [
+  ['Auth boundary', 'Session lifecycle belongs to the Auth Worker, while product data stays in the API Worker.'],
+  ['Workspace model', 'Users resolve into a default workspace, with membership checks for protected procedures.'],
+  ['Shared core', 'Database schema, tRPC router, storage adapters, auth subjects, and utilities live in one package.'],
+  ['Cloudflare deploy', 'SST wires Workers, StaticSiteV2, D1, KV, R2, secrets, observability, and dev commands.'],
+] as const;
+
+const routeRows = [
+  ['/', 'StaticSiteV2 serves the web app.'],
+  ['/auth/*', 'Auth Worker owns sign-in, callbacks, tokens, and sessions.'],
+  ['/api/trpc/*', 'API Worker owns typed application queries and mutations.'],
+] as const;
+
+const packageRows = [
+  ['packages/app', 'React app with routing, auth screens, workspace shell, and tRPC client.'],
+  ['packages/core', 'Shared tRPC router, Drizzle schema, storage, validation, and auth helpers.'],
+  ['packages/functions', 'Cloudflare Worker entrypoints for Auth and API.'],
+  ['infra', 'SST resources for Cloudflare infrastructure.'],
+] as const;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A linear Cloudflare and SST SaaS starter with auth, workspaces, typed APIs, D1, KV, R2, and a React app already connected."
+    />
+    <title>Template - Cloudflare SaaS Starter</title>
+  </head>
+  <body>
+    <div class="page-glow" aria-hidden="true"></div>
+
+    <header class="site-header" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Template home">
+        <span class="brand-mark"></span>
+        <span>Template</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#pipeline">Pipeline</a>
+        <a href="#features">Features</a>
+        <a href="#routing">Routing</a>
+        <a href="#packages">Packages</a>
+      </nav>
+      <a class="nav-action" href="#start">Start</a>
+    </header>
+
+    <main id="top">
+      <section class="hero shell" aria-labelledby="hero-title">
+        <p class="eyebrow reveal">Cloudflare SaaS starter</p>
+        <h1 id="hero-title" class="reveal delay-1">Start from the system, not a blank app.</h1>
+        <p class="hero-text reveal delay-2">
+          A production-shaped template with authentication, workspaces, typed APIs,
+          database schema, session storage, object storage, and SST deployment
+          wiring already connected.
+        </p>
+        <div class="hero-actions reveal delay-3" aria-label="Primary actions">
+          <a class="button button-primary" href="#pipeline">View pipeline</a>
+          <a class="button button-secondary" href="#features">What ships</a>
+        </div>
+      </section>
+
+      <section id="pipeline" class="pipeline-section shell" aria-labelledby="pipeline-title">
+        <div class="section-heading">
+          <p class="eyebrow">Linear architecture</p>
+          <h2 id="pipeline-title">One request path. Clear ownership at every step.</h2>
+        </div>
+        <div class="pipeline" aria-label="Template architecture pipeline">
+          {pipelineSteps.map((step, index) => (
+            <article class="pipeline-step reveal" style={`--index: ${index}`}>
+              <span class="step-number">{String(index + 1).padStart(2, '0')}</span>
+              <span class="step-label">{step.label}</span>
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="features" class="feature-section shell" aria-labelledby="features-title">
+        <div class="section-heading compact">
+          <p class="eyebrow">What ships</p>
+          <h2 id="features-title">The reusable SaaS foundation is already in place.</h2>
+        </div>
+        <div class="feature-list">
+          {featureRows.map(([title, detail]) => (
+            <article class="feature-row reveal">
+              <h3>{title}</h3>
+              <p>{detail}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="routing" class="routing-section" aria-labelledby="routing-title">
+        <div class="routing-inner shell">
+          <div class="section-heading compact">
+            <p class="eyebrow">Same-origin routing</p>
+            <h2 id="routing-title">Keep cookies simple and APIs typed.</h2>
+          </div>
+          <div class="table-card reveal">
+            {routeRows.map(([path, detail]) => (
+              <div class="table-row">
+                <strong>{path}</strong>
+                <span>{detail}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="packages" class="packages-section shell" aria-labelledby="packages-title">
+        <div class="section-heading compact">
+          <p class="eyebrow">Repository shape</p>
+          <h2 id="packages-title">Packages map directly to product boundaries.</h2>
+        </div>
+        <div class="package-grid reveal">
+          {packageRows.map(([name, detail]) => (
+            <article class="package-card">
+              <strong>{name}</strong>
+              <p>{detail}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="start" class="start-section shell" aria-labelledby="start-title">
+        <div class="start-card reveal">
+          <p class="eyebrow">Build from here</p>
+          <h2 id="start-title">Replace the placeholder screens. Keep the deployment spine.</h2>
+          <p>
+            Template leaves the repetitive foundation connected so the next work is
+            product logic, not another auth/API/storage setup pass.
+          </p>
+          <a class="button button-primary" href="#top">Back to top</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

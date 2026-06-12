@@ -7,6 +7,39 @@
 declare module "sst" {
   export interface Resource {
     "Api": import("@cloudflare/workers-types").Service
+    "AssetsBucket": import("@cloudflare/workers-types").R2Bucket
+    "Auth": import("@cloudflare/workers-types").Service
+    "AuthServiceUrl": {
+      "type": "sst.sst.Linkable"
+      "value": string
+    }
+    "CLOUDFLARE_ACCOUNT_ID": {
+      "type": "sst.sst.Secret"
+      "value": string
+    }
+    "CLOUDFLARE_API_KEY": {
+      "type": "sst.sst.Secret"
+      "value": string
+    }
+    "DATABASE_ID": {
+      "type": "sst.sst.Linkable"
+      "value": string
+    }
+    "Database": import("@cloudflare/workers-types").D1Database
+    "GOOGLE_CLIENT_ID": {
+      "type": "sst.sst.Secret"
+      "value": string
+    }
+    "GOOGLE_CLIENT_SECRET": {
+      "type": "sst.sst.Secret"
+      "value": string
+    }
+    "SessionKv": import("@cloudflare/workers-types").KVNamespace
+    "VersionMetadata": import("@cloudflare/workers-types").WorkerVersionMetadata
+    "Web": {
+      "type": "sst.cloudflare.StaticSite"
+      "url": string
+    }
   }
 }
 

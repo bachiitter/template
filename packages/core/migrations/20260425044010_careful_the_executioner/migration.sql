@@ -1,0 +1,1 @@
+ALTER TABLE `workspace` ADD `id` text(30);

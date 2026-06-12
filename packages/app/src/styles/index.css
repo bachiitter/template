@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import "@cloudflare/kumo/styles/tailwind";
+
+@import "@fontsource-variable/inter";
+
+@source "../../node_modules/@cloudflare/kumo/dist";
+
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  scrollbar-width: thin;
+  scrollbar-color: gray transparent;
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: 'Inter Variable', sans-serif;
+}
+
+@layer base {
+  html {
+    @apply overscroll-y-none scroll-smooth font-sans;
+ 
+  }
+
+  body {
+    @apply min-w-[320px] relative bg-kumo-canvas text-kumo-default;
+  }
+
+  #root {
+    isolation: isolate;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  * {
+    @apply border-kumo-hairline outline-kumo-brand/75;
+  }
+
+  [data-sidebar='sidebar'] {
+    @apply h-svh!;
+  }
+
+  [data-sidebar-popup] {
+    @apply w-(--sidebar-width)! border-r border-r-kumo-hairline;
+  }
+
+}
+
+

@@ -1,0 +1,1 @@
+ALTER TABLE `workspace` ADD `deleted_at` integer;
